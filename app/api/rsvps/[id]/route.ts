@@ -30,16 +30,15 @@ export async function PUT(
 
     const data = validationResult.data
 
-    // Check if updating to a duplicate family name
-    const existing = await prisma.rsvp.findFirst({
+    // Check if updating to a duplicate family name (case-insensitive for SQLite)
+    const allRsvps = await prisma.rsvp.findMany({
       where: {
-        familyName: {
-          equals: data.familyName,
-          mode: 'insensitive',
-        },
         NOT: { id: params.id },
       },
     })
+    const existing = allRsvps.find(
+      (rsvp) => rsvp.familyName.toLowerCase() === data.familyName.toLowerCase()
+    )
 
     if (existing) {
       return NextResponse.json(
