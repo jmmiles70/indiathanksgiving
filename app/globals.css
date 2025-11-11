@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fffaf3;
+  --accent: #b45309;
+  --accent-2: #8b5e34;
+  --leaf: #f59e0b;
+  --sage: #a3b18a;
+}
+
+body {
+  background-color: var(--bg);
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
