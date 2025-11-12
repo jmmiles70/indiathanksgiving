@@ -36,6 +36,8 @@ export async function POST(request: NextRequest) {
     }
 
     const data = validationResult.data
+    
+    console.log('Creating RSVP with data:', JSON.stringify(data, null, 2))
 
     // Check for duplicate family name (case-insensitive for SQLite)
     const allRsvps = await prisma.rsvp.findMany()
@@ -54,6 +56,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create RSVP with dishes
+    console.log('Creating dishes:', data.dishes)
     const rsvp = await prisma.rsvp.create({
       data: {
         familyName: data.familyName,
@@ -70,6 +73,8 @@ export async function POST(request: NextRequest) {
         dishes: true,
       },
     })
+    
+    console.log('Created RSVP:', JSON.stringify(rsvp, null, 2))
 
     return NextResponse.json(rsvp, { status: 201 })
   } catch (error) {
