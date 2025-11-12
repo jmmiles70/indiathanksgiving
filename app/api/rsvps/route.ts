@@ -59,7 +59,6 @@ export async function POST(request: NextRequest) {
     const rsvp = await prisma.rsvp.create({
       data: {
         familyName: data.familyName,
-        contactEmail: data.contactEmail,
         guests: data.guests,
         dishCategory: data.dishCategory,
         dishName: data.dishName || null,

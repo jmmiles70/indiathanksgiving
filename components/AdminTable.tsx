@@ -8,7 +8,6 @@ const fetcher = (url: string) => fetch(url).then((r) => r.json())
 interface Rsvp {
   id: string
   familyName: string
-  contactEmail: string
   guests: number
   dishCategory: 'APPETIZER' | 'MAIN' | 'SIDE' | 'DESSERT'
   dishName: string | null
@@ -190,9 +189,8 @@ export default function AdminTable() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-gray-100">
+              <tr className="bg-accent text-white">
                 <th className="px-4 py-3 text-left">Family</th>
-                <th className="px-4 py-3 text-left">Email</th>
                 <th className="px-4 py-3 text-left">Guests</th>
                 <th className="px-4 py-3 text-left">Category</th>
                 <th className="px-4 py-3 text-left">Dish</th>
@@ -203,7 +201,6 @@ export default function AdminTable() {
               {rsvps?.map((rsvp) => (
                 <tr key={rsvp.id} className="border-t">
                   <td className="px-4 py-3">{rsvp.familyName}</td>
-                  <td className="px-4 py-3 text-sm">{rsvp.contactEmail}</td>
                   <td className="px-4 py-3">{rsvp.guests}</td>
                   <td className="px-4 py-3">{rsvp.dishCategory}</td>
                   <td className="px-4 py-3">{rsvp.dishName || '—'}</td>
@@ -242,15 +239,6 @@ export default function AdminTable() {
                   type="text"
                   value={editForm.familyName || ''}
                   onChange={(e) => setEditForm({ ...editForm, familyName: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Email</label>
-                <input
-                  type="email"
-                  value={editForm.contactEmail || ''}
-                  onChange={(e) => setEditForm({ ...editForm, contactEmail: e.target.value })}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
                 />
               </div>

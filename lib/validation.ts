@@ -6,7 +6,6 @@ export const RsvpSchema = z.object({
     .min(2, 'Family name must be at least 2 characters')
     .max(60, 'Family name must be less than 60 characters')
     .transform((val) => val.trim().replace(/\s+/g, ' ')),
-  contactEmail: z.string().email('Please enter a valid email address'),
   guests: z
     .number()
     .int('Number of guests must be a whole number')

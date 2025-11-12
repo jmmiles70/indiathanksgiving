@@ -10,9 +10,8 @@ datasource db {
 model Rsvp {
   id           String   @id @default(cuid())
   familyName   String   @unique
-  contactEmail String
   guests       Int
-  dishCategory String   // APPETIZER, SIDE, or DESSERT
+  dishCategory String   // APPETIZER, MAIN, SIDE, or DESSERT
   dishName     String?
   notes        String?
   createdAt    DateTime @default(now())

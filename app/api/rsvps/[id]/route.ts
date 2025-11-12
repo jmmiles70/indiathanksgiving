@@ -51,7 +51,6 @@ export async function PUT(
       where: { id: params.id },
       data: {
         familyName: data.familyName,
-        contactEmail: data.contactEmail,
         guests: data.guests,
         dishCategory: data.dishCategory,
         dishName: data.dishName || null,

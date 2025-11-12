@@ -6,7 +6,6 @@ import { mutate } from 'swr'
 export default function RsvpForm() {
   const [formData, setFormData] = useState({
     familyName: '',
-    contactEmail: '',
     guests: 1,
     dishCategory: '',
     dishName: '',
@@ -47,7 +46,6 @@ export default function RsvpForm() {
       setSuccess(true)
       setFormData({
         familyName: '',
-        contactEmail: '',
         guests: 1,
         dishCategory: '',
         dishName: '',
@@ -109,29 +107,6 @@ export default function RsvpForm() {
         {errors.familyName && (
           <p id="familyName-error" className="mt-2 text-sm text-red-600" aria-live="polite">
             {errors.familyName}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="contactEmail" className="block text-sm font-semibold text-gray-700 mb-2">
-          Contact Email <span className="text-red-600">*</span>
-        </label>
-        <input
-          type="email"
-          id="contactEmail"
-          value={formData.contactEmail}
-          onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-          className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent ${
-            errors.contactEmail ? 'border-red-500' : 'border-gray-300'
-          }`}
-          required
-          aria-invalid={!!errors.contactEmail}
-          aria-describedby={errors.contactEmail ? 'contactEmail-error' : undefined}
-        />
-        {errors.contactEmail && (
-          <p id="contactEmail-error" className="mt-2 text-sm text-red-600" aria-live="polite">
-            {errors.contactEmail}
           </p>
         )}
       </div>
