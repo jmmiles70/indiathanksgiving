@@ -17,7 +17,10 @@ interface Stats {
 
 export default function StatsCards() {
   const { data: stats, error } = useSWR<Stats>('/api/stats', fetcher, {
-    refreshInterval: 5000,
+    refreshInterval: 2000,
+    revalidateOnFocus: true,
+    revalidateOnReconnect: true,
+    dedupingInterval: 0,
   })
 
   if (error) return <div className="text-red-600">Failed to load stats</div>
