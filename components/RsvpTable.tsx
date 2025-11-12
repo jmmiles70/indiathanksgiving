@@ -24,8 +24,13 @@ export default function RsvpTable() {
   })
   const [sortBy, setSortBy] = useState<'family' | 'category'>('family')
 
-  if (error) return <div className="text-red-600">Failed to load RSVPs</div>
+  if (error) {
+    console.error('RSVP fetch error:', error)
+    return <div className="text-red-600">Failed to load RSVPs</div>
+  }
   if (!rsvps) return <div className="text-gray-600">Loading...</div>
+  
+  console.log('RSVPs loaded:', rsvps)
 
   const sortedRsvps = [...rsvps].sort((a, b) => {
     if (sortBy === 'family') {
@@ -88,19 +93,19 @@ export default function RsvpTable() {
                 <td className="px-4 py-3 font-semibold">{rsvp.familyName}</td>
                 <td className="px-4 py-3">{rsvp.guests}</td>
                 <td className="px-4 py-3">
-                  {rsvp.dishes.length > 0 ? (
+                  {rsvp.dishes && rsvp.dishes.length > 0 ? (
                     <ul className="space-y-1">
                       {rsvp.dishes.map((dish) => (
                         <li key={dish.id}>
                           <span className="font-medium text-accent-2">
-                            {categoryLabels[dish.category]}:
+                            {categoryLabels[dish.category] || dish.category}:
                           </span>{' '}
                           {dish.name}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <span className="text-gray-400">—</span>
+                    <span className="text-gray-400">No dishes listed</span>
                   )}
                 </td>
               </tr>
