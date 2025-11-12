@@ -53,6 +53,7 @@ export default function RsvpTable() {
 
   return (
     <div className="space-y-4">
+      {/* v2.0 - Multiple dishes support */}
       <div className="flex gap-3">
         <button
           onClick={() => setSortBy('family')}
