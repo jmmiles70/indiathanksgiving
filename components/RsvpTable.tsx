@@ -5,12 +5,17 @@ import { useState } from 'react'
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
+interface Dish {
+  id: string
+  category: string
+  name: string
+}
+
 interface Rsvp {
   id: string
   familyName: string
   guests: number
-  dishCategory: 'APPETIZER' | 'MAIN' | 'SIDE' | 'DESSERT'
-  dishName: string | null
+  dishes: Dish[]
 }
 
 export default function RsvpTable() {
@@ -26,7 +31,10 @@ export default function RsvpTable() {
     if (sortBy === 'family') {
       return a.familyName.localeCompare(b.familyName)
     } else {
-      return a.dishCategory.localeCompare(b.dishCategory)
+      // Sort by first dish category
+      const aCat = a.dishes[0]?.category || ''
+      const bCat = b.dishes[0]?.category || ''
+      return aCat.localeCompare(bCat)
     }
   })
 
@@ -68,8 +76,7 @@ export default function RsvpTable() {
             <tr className="bg-accent text-white">
               <th className="px-4 py-3 text-left rounded-tl-xl">Family</th>
               <th className="px-4 py-3 text-left">Guests</th>
-              <th className="px-4 py-3 text-left">Category</th>
-              <th className="px-4 py-3 text-left rounded-tr-xl">Dish</th>
+              <th className="px-4 py-3 text-left rounded-tr-xl">Bringing</th>
             </tr>
           </thead>
           <tbody>
@@ -80,8 +87,22 @@ export default function RsvpTable() {
               >
                 <td className="px-4 py-3 font-semibold">{rsvp.familyName}</td>
                 <td className="px-4 py-3">{rsvp.guests}</td>
-                <td className="px-4 py-3">{categoryLabels[rsvp.dishCategory]}</td>
-                <td className="px-4 py-3">{rsvp.dishName || '—'}</td>
+                <td className="px-4 py-3">
+                  {rsvp.dishes.length > 0 ? (
+                    <ul className="space-y-1">
+                      {rsvp.dishes.map((dish) => (
+                        <li key={dish.id}>
+                          <span className="font-medium text-accent-2">
+                            {categoryLabels[dish.category]}:
+                          </span>{' '}
+                          {dish.name}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className="text-gray-400">—</span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

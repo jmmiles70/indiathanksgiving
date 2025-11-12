@@ -5,12 +5,17 @@ import useSWR, { mutate } from 'swr'
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
+interface Dish {
+  id: string
+  category: string
+  name: string
+}
+
 interface Rsvp {
   id: string
   familyName: string
   guests: number
-  dishCategory: 'APPETIZER' | 'MAIN' | 'SIDE' | 'DESSERT'
-  dishName: string | null
+  dishes: Dish[]
   notes: string | null
   createdAt: string
 }
@@ -31,8 +36,6 @@ export default function AdminTable() {
   const { data: messages } = useSWR<Message[]>('/api/messages', fetcher, { refreshInterval: 5000 })
   const { data: stats } = useSWR('/api/stats', fetcher, { refreshInterval: 5000 })
   
-  const [editingRsvp, setEditingRsvp] = useState<Rsvp | null>(null)
-  const [editForm, setEditForm] = useState<Partial<Rsvp>>({})
 
   const handleDeleteRsvp = async (id: string) => {
     if (!confirm('Are you sure you want to delete this RSVP?')) return
@@ -54,37 +57,6 @@ export default function AdminTable() {
     }
   }
 
-  const handleEditRsvp = (rsvp: Rsvp) => {
-    setEditingRsvp(rsvp)
-    setEditForm(rsvp)
-  }
-
-  const handleSaveRsvp = async () => {
-    if (!editingRsvp) return
-
-    try {
-      const response = await fetch(`/api/rsvps/${editingRsvp.id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getAdminToken()}`,
-        },
-        body: JSON.stringify(editForm),
-      })
-
-      if (response.ok) {
-        mutate('/api/rsvps')
-        mutate('/api/stats')
-        setEditingRsvp(null)
-        setEditForm({})
-      } else {
-        const data = await response.json()
-        alert(data.error || 'Failed to update RSVP')
-      }
-    } catch (error) {
-      alert('Error updating RSVP')
-    }
-  }
 
   const handleDeleteMessage = async (id: string) => {
     if (!confirm('Are you sure you want to delete this message?')) return
@@ -192,8 +164,7 @@ export default function AdminTable() {
               <tr className="bg-accent text-white">
                 <th className="px-4 py-3 text-left">Family</th>
                 <th className="px-4 py-3 text-left">Guests</th>
-                <th className="px-4 py-3 text-left">Category</th>
-                <th className="px-4 py-3 text-left">Dish</th>
+                <th className="px-4 py-3 text-left">Dishes</th>
                 <th className="px-4 py-3 text-left">Actions</th>
               </tr>
             </thead>
@@ -202,16 +173,21 @@ export default function AdminTable() {
                 <tr key={rsvp.id} className="border-t">
                   <td className="px-4 py-3">{rsvp.familyName}</td>
                   <td className="px-4 py-3">{rsvp.guests}</td>
-                  <td className="px-4 py-3">{rsvp.dishCategory}</td>
-                  <td className="px-4 py-3">{rsvp.dishName || '—'}</td>
+                  <td className="px-4 py-3">
+                    {rsvp.dishes.length > 0 ? (
+                      <ul className="text-sm space-y-1">
+                        {rsvp.dishes.map((dish) => (
+                          <li key={dish.id}>
+                            <span className="font-medium">{dish.category}:</span> {dish.name}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
-                      <button
-                        onClick={() => handleEditRsvp(rsvp)}
-                        className="text-blue-600 hover:text-blue-800 font-semibold"
-                      >
-                        Edit
-                      </button>
                       <button
                         onClick={() => handleDeleteRsvp(rsvp.id)}
                         className="text-red-600 hover:text-red-800 font-semibold"
@@ -226,83 +202,6 @@ export default function AdminTable() {
           </table>
         </div>
       </div>
-
-      {/* Edit Modal */}
-      {editingRsvp && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <h3 className="text-2xl font-bold text-gray-800 mb-6">Edit RSVP</h3>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Family Name</label>
-                <input
-                  type="text"
-                  value={editForm.familyName || ''}
-                  onChange={(e) => setEditForm({ ...editForm, familyName: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Guests</label>
-                <input
-                  type="number"
-                  value={editForm.guests || 1}
-                  onChange={(e) => setEditForm({ ...editForm, guests: Number(e.target.value) })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Category</label>
-                <select
-                  value={editForm.dishCategory || ''}
-                  onChange={(e) => setEditForm({ ...editForm, dishCategory: e.target.value as any })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                >
-                  <option value="APPETIZER">Appetizer</option>
-                  <option value="MAIN">Main</option>
-                  <option value="SIDE">Side</option>
-                  <option value="DESSERT">Dessert</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Dish Name</label>
-                <input
-                  type="text"
-                  value={editForm.dishName || ''}
-                  onChange={(e) => setEditForm({ ...editForm, dishName: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Notes</label>
-                <textarea
-                  value={editForm.notes || ''}
-                  onChange={(e) => setEditForm({ ...editForm, notes: e.target.value })}
-                  rows={3}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div className="flex gap-4 pt-4">
-                <button
-                  onClick={handleSaveRsvp}
-                  className="flex-1 bg-accent hover:bg-accent-2 text-white font-bold py-3 px-6 rounded-xl transition-colors"
-                >
-                  Save Changes
-                </button>
-                <button
-                  onClick={() => {
-                    setEditingRsvp(null)
-                    setEditForm({})
-                  }}
-                  className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-xl transition-colors"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Messages Management */}
       <div className="bg-white rounded-2xl shadow-lg p-6">
