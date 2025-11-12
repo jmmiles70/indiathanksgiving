@@ -9,6 +9,7 @@ interface Stats {
   guests: number
   categories: {
     APPETIZER: number
+    MAIN: number
     SIDE: number
     DESSERT: number
   }
