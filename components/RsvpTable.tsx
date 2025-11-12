@@ -21,6 +21,7 @@ interface Rsvp {
 export default function RsvpTable() {
   const { data: rsvps, error } = useSWR<Rsvp[]>('/api/rsvps', fetcher, {
     refreshInterval: 5000,
+    revalidateOnFocus: false,
   })
   const [sortBy, setSortBy] = useState<'family' | 'category'>('family')
 
