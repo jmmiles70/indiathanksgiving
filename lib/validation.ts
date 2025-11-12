@@ -1,5 +1,12 @@
 import { z } from 'zod'
 
+export const DishSchema = z.object({
+  category: z.enum(['APPETIZER', 'MAIN', 'SIDE', 'DESSERT'], {
+    errorMap: () => ({ message: 'Please select a dish category' }),
+  }),
+  name: z.string().min(1, 'Dish name is required').max(100, 'Dish name must be less than 100 characters'),
+})
+
 export const RsvpSchema = z.object({
   familyName: z
     .string()
@@ -11,10 +18,7 @@ export const RsvpSchema = z.object({
     .int('Number of guests must be a whole number')
     .min(1, 'At least 1 guest is required')
     .max(40, 'Maximum 40 guests allowed'),
-  dishCategory: z.enum(['APPETIZER', 'MAIN', 'SIDE', 'DESSERT'], {
-    errorMap: () => ({ message: 'Please select a dish category' }),
-  }),
-  dishName: z.string().optional(),
+  dishes: z.array(DishSchema).min(1, 'Please add at least one dish'),
   notes: z.string().optional(),
 })
 

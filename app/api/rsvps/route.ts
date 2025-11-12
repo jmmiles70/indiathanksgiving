@@ -4,12 +4,10 @@ import { RsvpSchema } from '@/lib/validation'
 
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const category = searchParams.get('category')
-
-    const where = category ? { dishCategory: category } : {}
     const rsvps = await prisma.rsvp.findMany({
-      where,
+      include: {
+        dishes: true,
+      },
       orderBy: { createdAt: 'desc' },
     })
 
@@ -55,14 +53,21 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Create RSVP
+    // Create RSVP with dishes
     const rsvp = await prisma.rsvp.create({
       data: {
         familyName: data.familyName,
         guests: data.guests,
-        dishCategory: data.dishCategory,
-        dishName: data.dishName || null,
         notes: data.notes || null,
+        dishes: {
+          create: data.dishes.map((dish: any) => ({
+            category: dish.category,
+            name: dish.name,
+          })),
+        },
+      },
+      include: {
+        dishes: true,
       },
     })
 

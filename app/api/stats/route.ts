@@ -6,10 +6,10 @@ export async function GET() {
     const [rsvps, totalGuests, appetizers, mains, sides, desserts] = await Promise.all([
       prisma.rsvp.count(),
       prisma.rsvp.aggregate({ _sum: { guests: true } }),
-      prisma.rsvp.count({ where: { dishCategory: 'APPETIZER' } }),
-      prisma.rsvp.count({ where: { dishCategory: 'MAIN' } }),
-      prisma.rsvp.count({ where: { dishCategory: 'SIDE' } }),
-      prisma.rsvp.count({ where: { dishCategory: 'DESSERT' } }),
+      prisma.dish.count({ where: { category: 'APPETIZER' } }),
+      prisma.dish.count({ where: { category: 'MAIN' } }),
+      prisma.dish.count({ where: { category: 'SIDE' } }),
+      prisma.dish.count({ where: { category: 'DESSERT' } }),
     ])
 
     return NextResponse.json({

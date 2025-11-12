@@ -6,19 +6,28 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
+  relationMode = "prisma"
 }
 
 model Rsvp {
-  id           String   @id @default(cuid())
-  familyName   String   @unique
-  guests       Int
-  dishCategory String   // APPETIZER, MAIN, SIDE, or DESSERT
-  dishName     String?
-  notes        String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id         String   @id @default(cuid())
+  familyName String   @unique
+  guests     Int
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  dishes     Dish[]
+}
 
-  @@index([dishCategory])
+model Dish {
+  id       String @id @default(cuid())
+  rsvpId   String
+  rsvp     Rsvp   @relation(fields: [rsvpId], references: [id], onDelete: Cascade)
+  category String // APPETIZER, MAIN, SIDE, or DESSERT
+  name     String
+
+  @@index([rsvpId])
+  @@index([category])
 }
 
 model Message {
