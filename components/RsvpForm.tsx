@@ -110,10 +110,9 @@ export default function RsvpForm() {
 
       <div>
         <label htmlFor="familyName" className="block text-sm font-semibold text-gray-700 mb-2">
-          Family Name <span className="text-red-600">*</span>
+          Household <span className="text-red-600">*</span>
         </label>
-        <input
-          type="text"
+        <select
           id="familyName"
           value={formData.familyName}
           onChange={(e) => setFormData({ ...formData, familyName: e.target.value })}
@@ -123,7 +122,14 @@ export default function RsvpForm() {
           required
           aria-invalid={!!errors.familyName}
           aria-describedby={errors.familyName ? 'familyName-error' : undefined}
-        />
+        >
+          <option value="">Select your household</option>
+          <option value="Our Mom">Our Mom</option>
+          <option value="Indiah's Crew">Indiah&apos;s Crew</option>
+          <option value="Aasiya's Crew">Aasiya&apos;s Crew</option>
+          <option value="Shaheed's Crew">Shaheed&apos;s Crew</option>
+          <option value="Tyler's Crew">Tyler&apos;s Crew</option>
+        </select>
         {errors.familyName && (
           <p id="familyName-error" className="mt-2 text-sm text-red-600" aria-live="polite">
             {errors.familyName}

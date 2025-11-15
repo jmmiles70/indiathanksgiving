@@ -1,4 +1,4 @@
-# Miles Family Thanksgiving 2025 🦃
+# India's Thanksgiving Extravaganza 2025 🦃
 
 A beautiful, production-ready web application for planning and tracking Thanksgiving dinner. Built with Next.js, TypeScript, Tailwind CSS, and Prisma.
 

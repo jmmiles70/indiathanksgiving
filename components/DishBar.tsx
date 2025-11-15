@@ -19,7 +19,7 @@ export default function DishBar() {
   })
 
   if (error) return null
-  if (!stats) return null
+  if (!stats || !stats.categories) return null
 
   const total = stats.categories.APPETIZER + stats.categories.MAIN + stats.categories.SIDE + stats.categories.DESSERT
   if (total === 0) return null

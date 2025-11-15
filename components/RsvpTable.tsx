@@ -29,7 +29,7 @@ export default function RsvpTable() {
     console.error('RSVP fetch error:', error)
     return <div className="text-red-600">Failed to load RSVPs</div>
   }
-  if (!rsvps) return <div className="text-gray-600">Loading...</div>
+  if (!rsvps || !Array.isArray(rsvps)) return <div className="text-gray-600">Loading...</div>
   
   console.log('RSVPs loaded:', rsvps)
 

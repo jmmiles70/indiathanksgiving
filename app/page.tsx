@@ -13,24 +13,20 @@ export default function Home() {
           <div className="mb-6">
             <div className="text-6xl mb-4">🦃</div>
             <h1 className="text-5xl md:text-6xl font-bold text-gray-800 mb-4">
-              Miles Family Thanksgiving
+              India&apos;s Thanksgiving Extravaganza
             </h1>
             <div className="text-2xl md:text-3xl text-accent-2 font-semibold mb-6">
-              Wednesday, November 26, 2025
+              Thanksgiving Day 2025
             </div>
           </div>
           
           <div className="bg-white/80 backdrop-blur rounded-2xl shadow-xl p-8 mb-8 border-2 border-accent/20">
             <div className="space-y-3 text-lg">
               <p className="text-gray-700">
-                <span className="font-bold text-accent">Hosts:</span> John & Jennifer Miles
+                <span className="font-bold text-accent">Host:</span> India
               </p>
               <p className="text-gray-700">
-                <span className="font-bold text-accent">Arrival:</span> 2:30 PM • 
-                <span className="font-bold text-accent ml-2">Dinner:</span> 3:00 PM
-              </p>
-              <p className="text-gray-700">
-                <span className="font-bold text-accent">Location:</span> At the home of John & Jennifer Miles
+                <span className="font-bold text-accent">Households:</span> Our Mom • Indiah&apos;s Crew • Aasiya&apos;s Crew • Shaheed&apos;s Crew • Tyler&apos;s Crew
               </p>
             </div>
           </div>
@@ -104,7 +100,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-accent-2 text-white py-8 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-lg mb-2">Miles Family Thanksgiving 2025</p>
+          <p className="text-lg mb-2">India&apos;s Thanksgiving Extravaganza 2025</p>
           <p className="text-sm opacity-80">
             We&apos;re grateful for family, friends, and good food. 🍂
           </p>

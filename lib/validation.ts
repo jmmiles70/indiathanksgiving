@@ -8,11 +8,12 @@ export const DishSchema = z.object({
 })
 
 export const RsvpSchema = z.object({
-  familyName: z
-    .string()
-    .min(2, 'Family name must be at least 2 characters')
-    .max(60, 'Family name must be less than 60 characters')
-    .transform((val) => val.trim().replace(/\s+/g, ' ')),
+  familyName: z.enum(
+    ["Our Mom", "Indiah's Crew", "Aasiya's Crew", "Shaheed's Crew", "Tyler's Crew"],
+    {
+      errorMap: () => ({ message: 'Please select a valid household' }),
+    }
+  ),
   guests: z
     .number()
     .int('Number of guests must be a whole number')
